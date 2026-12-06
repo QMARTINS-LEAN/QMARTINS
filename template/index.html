@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>QMantis — Autonomous Multi-Chain Quantum Security Intelligence</title>
+<meta name="description" content="QMantis scans every listed chain, finds the cryptography quantum computing will break, and publishes the findings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M32 54 16 24l10-8 6 6 6-6 10 8z' fill='%232ee57f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0a0b;--panel:#121213;--line:#26262a;--ink:#e9e9ec;--dim:#7e7e87;--grey:#e6e6ea;--grey2:#9a9aa3;--acc:#2ee57f;--silver:#b3b3ba}
+@media(prefers-color-scheme:light){:root{color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter','Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+.mono,.lbl{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,monospace}
+.lbl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.2rem,5.6vw,4.1rem);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:800;text-transform:uppercase;margin:10px 0 18px}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+p{color:var(--silver);max-width:62ch}
+.ca{display:flex;gap:10px;justify-content:center;align-items:center;padding:7px 12px;font-size:.72rem;background:#0d0d0f;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ca code{color:var(--silver);max-width:50vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button,.btn{font:inherit;cursor:pointer}
+.ca button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:2px 9px;font-size:.68rem}
+.ca button:hover{border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2em;text-decoration:none}
+.brand svg{width:28px;height:28px}
+nav .links{margin-left:auto;display:flex;gap:20px;font-size:.82rem;color:var(--dim);align-items:center}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--acc)}
+nav .cta-sm{border:1px solid var(--grey2);color:var(--ink);padding:5px 12px;border-radius:4px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+nav .cta-sm:hover{border-color:var(--acc);color:var(--acc)}
+nav .cta-sm{white-space:nowrap}.tb{flex-wrap:wrap}
+.btn.launch{background:var(--acc);border-color:var(--acc);color:#04130a;margin-left:10px}.btn.launch:hover{filter:brightness(1.1)}
+@media(max-width:480px){.btn.launch{margin:10px 0 0}}
+nav .links a.soc{display:inline-flex;color:var(--dim)}nav .links a.soc svg{width:17px;height:17px;fill:currentColor}nav .links a.soc:hover{color:var(--acc)}
+@media(max-width:880px){nav .links a:not(.cta-sm):not(.soc){display:none}nav .links{gap:14px}}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#0b0b0d;height:28px;display:flex;align-items:center;font-size:.64rem;letter-spacing:.2em;color:var(--dim);white-space:nowrap}
+.ticker .t{display:inline-block;white-space:nowrap;animation:mq 46s linear infinite}
+.ticker b{color:var(--acc);font-weight:500}
+.ticker i{font-style:normal;color:#3a3a42;margin:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero{padding:64px 0 80px;position:relative;overflow:hidden;border:0}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px}}
+.hero p{font-size:1.06rem;margin:20px 0 26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;border:1px solid var(--grey2)}
+.btn.p{background:var(--grey);color:#0a0a0b;border-color:var(--grey)}.btn.s{color:var(--ink);margin-left:10px}
+.btn.s:hover{border-color:var(--acc)}
+@media(max-width:480px){.btn.s{margin:10px 0 0}}
+.badge{display:inline-block;border:1px solid rgba(46,229,127,.3);border-radius:99px;padding:5px 13px;font-size:.66rem;color:#bfe9d0;letter-spacing:.14em;margin-bottom:22px;background:rgba(46,229,127,.06)}
+.badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;animation:pl 2s infinite;box-shadow:0 0 10px rgba(46,229,127,.8)}
+@keyframes pl{50%{opacity:.25}}
+.herochips{display:flex;gap:7px;flex-wrap:wrap;margin-top:26px}
+.herochips span{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;color:#9a9aa3;border:1px solid #2a2a30;border-radius:3px;padding:3px 8px;background:#0e0e10}
+.herochips span i{font-style:normal;color:var(--acc);margin-right:5px}
+.scope{position:relative;aspect-ratio:1;border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,#171719,var(--panel) 70%);border-radius:10px;overflow:hidden}
+.scope svg.fb{position:absolute;inset:0;margin:auto;width:40%;height:40%}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.scope .sweep{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#e6e6ea,transparent);opacity:.18;animation:sw 4.5s linear infinite;pointer-events:none}
+@keyframes sw{from{top:-2%}to{top:102%}}
+.scope .tag{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:.58rem;letter-spacing:.2em;color:#6c6c74;pointer-events:none}
+.scope .hud{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:#8e8e97}
+.scope .hud span{position:absolute;padding:5px 8px;background:rgba(10,10,12,.72);border:1px solid #2a2a30;border-radius:3px;white-space:nowrap}
+.hud-tl{left:9px;top:9px}.hud-tr{right:9px;top:9px}.hud-bl{left:9px;bottom:30px}.hud-br{right:9px;bottom:30px}
+.hud-tr i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-right:6px;animation:pl 1.6s infinite;vertical-align:middle}
+.scope .xh,.scope .yv{position:absolute;left:0;top:0;pointer-events:none;opacity:.3;will-change:transform}
+.scope .xh{width:100%;height:1px;background:linear-gradient(90deg,transparent,#e6e6eaaa,transparent)}
+.scope .yv{width:1px;height:100%;background:linear-gradient(180deg,transparent,#e6e6eaaa,transparent)}
+.scope .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scope{box-shadow:0 0 0 1px #1e1e22,0 30px 90px -30px rgba(255,255,255,.10),0 0 120px -50px rgba(46,229,127,.18)}
+.scope.live .fb{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.stats>div{background:rgba(14,14,16,.96);padding:22px}
+.stats b{display:block;font-size:2.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#d8d8de,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:.8rem;color:var(--dim);line-height:1.4;display:block;margin-top:4px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{font-size:1.02rem;margin:8px 0 6px;letter-spacing:0}
+.card p{font-size:.9rem;margin:0}
+.st{font-size:.62rem;padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--dim);letter-spacing:.1em;white-space:nowrap}
+.st.live{color:var(--acc);border-color:rgba(46,229,127,.3);background:rgba(46,229,127,.06)}
+.st.plan{color:#8e8e97;border-color:#2e2e34}
+.board-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.livecount{display:flex;gap:22px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace}
+.livecount div{font-size:.62rem;letter-spacing:.16em;color:var(--dim)}
+.livecount b{display:block;font-size:1.45rem;color:var(--acc);letter-spacing:-.02em;font-weight:500;text-shadow:0 0 16px rgba(46,229,127,.35)}
+.sent-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px}
+.sent{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(20,20,22,.92),rgba(13,13,15,.92));border:1px solid var(--line);border-radius:10px;padding:15px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.sent:hover{transform:translateY(-3px);border-color:#3a3a42;box-shadow:0 14px 40px -18px rgba(46,229,127,.18)}
+.sent::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(180deg,transparent,rgba(46,229,127,.05),transparent);animation:scan 5.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.sent .top{display:flex;align-items:center;gap:11px}
+.sent .nm{font-weight:700;font-size:.96rem;line-height:1.2}
+.sent .tk{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--dim)}
+.sent .led{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(46,229,127,.75);animation:pl 2.2s infinite;flex:none}
+.sent .metrics{display:flex;gap:16px;margin-top:14px}
+.sent .metrics div{flex:1}
+.sent .metrics span{display:block;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.14em;color:var(--dim)}
+.sent .metrics b{font-size:.95rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.rb{height:5px;background:#1a1a1e;border-radius:3px;margin:11px 0 10px;overflow:hidden}
+.rb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#1d5b3a,var(--acc));box-shadow:0 0 10px rgba(46,229,127,.28);transition:width 1s ease}
+.sent .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);letter-spacing:.1em}
+.face{width:44px;height:44px;flex:none;overflow:visible}
+.face .head{fill:rgba(46,229,127,.04);stroke:#2f4a3b;stroke-width:2;stroke-linejoin:round}
+.face .eye{fill:rgba(46,229,127,.08);stroke:#3bbd7a;stroke-width:2.4}
+.face .pupil{fill:#3ee88a;filter:drop-shadow(0 0 4px rgba(46,229,127,.75));transform:translate(calc(var(--px,0)*2.2px),calc(var(--py,0)*1.7px));transition:transform .16s ease-out}
+.face .mand{stroke:#2f4a3b;stroke-width:2;fill:none;stroke-linecap:round}
+.face .ant{stroke:#2f4a3b;stroke-width:1.6;fill:none;stroke-linecap:round}
+.face .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.cmp .card{border-left:3px solid #4a4a52}.cmp .card.pq{border-left-color:#2e2e34}
+.chains{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.chains button{background:var(--panel);color:var(--silver);border:1px solid var(--line);border-radius:4px;padding:8px 16px;font-size:.78rem}
+.chains button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 14px rgba(46,229,127,.08)}
+.profile{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media(max-width:800px){.profile{grid-template-columns:1fr}}
+.profile dl{margin:0}.profile dt{font-size:.66rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
+.profile dd{margin:2px 0 0;font-size:.9rem;color:var(--ink)}
+.net{width:100%;height:270px}
+.spoke{stroke:#2ee57f;stroke-opacity:.14;stroke-dasharray:5 8;stroke-width:1}
+.spoke.on{stroke-opacity:.85}
+.spoke.pulse{stroke-dasharray:4 60;stroke-opacity:.85;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-64}}
+.repgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:28px}
+.rep{background:linear-gradient(180deg,rgba(20,20,22,.92),rgba(13,13,15,.92));border:1px solid var(--line);border-radius:8px;padding:18px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.rep:hover{transform:translateY(-3px);border-color:#3a3a42;box-shadow:0 14px 40px -18px rgba(46,229,127,.16)}
+.rep .toprow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rep .id{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;color:var(--dim)}
+.rep h3{font-size:1rem;letter-spacing:0;margin:0 0 7px;line-height:1.28}
+.rep p{font-size:.84rem;margin:0 0 14px;color:var(--silver)}
+.rep .meta{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;color:var(--dim);border-top:1px solid var(--line);padding-top:11px;margin-top:auto}
+.rep .read{color:var(--ink);text-decoration:none;border-bottom:1px solid #3a3a42;padding-bottom:1px}
+.rep .read:hover{border-color:var(--acc);color:var(--acc)}
+.rep.feat{grid-column:span 2}
+@media(max-width:760px){.rep.feat{grid-column:span 1}}
+.term{background:#08080a;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px}
+.tb{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.66rem;color:var(--dim);letter-spacing:.12em;font-family:'JetBrains Mono',monospace}
+.tb .st{margin-left:auto}
+.tg{display:grid;grid-template-columns:1.35fr 1fr;gap:1px;background:var(--line)}
+@media(max-width:840px){.tg{grid-template-columns:1fr}}
+.tg>div{background:#08080a;padding:14px;min-height:170px}
+.tg h4{margin:0 0 10px;font-size:.64rem;letter-spacing:.16em;color:var(--dim);font-weight:500;text-transform:uppercase}
+.feed{font-size:.73rem;height:230px;overflow:hidden;color:var(--silver);font-family:'JetBrains Mono',monospace}
+.feed .row{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #202026;animation:in .5s;line-height:1.45}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.feed .ts{color:#6c6c76;flex:none}
+.feed .ch{flex:none;color:#6fe0a3}
+.feed .lv-alert .ch{color:#e9fff2}
+.feed .lv-notice .ch{color:#8e8e97}
+.feed .lv-bot .ch{color:var(--acc)}.feed .lv-bot .msg{color:#8fd9b0}
+.feed .msg{color:#a9a9b0}
+.alertcard{max-width:560px;margin:26px auto 0}
+.frow{display:block;margin-bottom:14px}
+.frow>span{display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;color:var(--dim);margin-bottom:6px}
+input[type=email],select{width:100%;background:#0e0e10;border:1px solid var(--line);color:var(--ink);padding:11px 13px;border-radius:4px;font:inherit;font-size:.9rem;outline:none}
+input[type=email]:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,229,127,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{background:#0e0e10;border:1px solid var(--line);color:var(--silver);border-radius:99px;padding:5px 12px;font-size:.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:rgba(46,229,127,.07)}
+.mailcard{background:#0e0e10;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.82rem;height:100%;display:flex;flex-direction:column}
+.mailhead{padding:9px 14px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap}
+.mailhead b{color:var(--ink);font-weight:500;letter-spacing:0}
+.mailbody{padding:14px;color:var(--silver);flex:1}
+.mailbody ul{margin:10px 0 0;padding-left:16px}
+.mailbody li{margin:5px 0;font-size:.78rem}
+.mailbody li b{color:var(--ink);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.mailfoot{padding:9px 14px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#6c6c76;letter-spacing:.1em}
+.msgline{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--acc);min-height:1.2em;margin-top:10px}
+.tl{position:relative;margin-top:34px;padding-left:28px;border-left:1px solid var(--line)}
+.tl>div{position:relative;padding:0 0 26px}
+.tl>div::before{content:"";position:absolute;left:-34px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid #6c6c76;box-shadow:0 0 12px rgba(255,255,255,.25)}
+.tl>div.v::before{border-color:#3a3a42;box-shadow:none}
+.tl time{font-size:.7rem;letter-spacing:.14em;color:#a9a9b0;text-transform:uppercase}
+.tl>div.v time{color:#6c6c76}
+.tl h3{font-size:1.08rem;margin:4px 0 4px;letter-spacing:0}
+.tl p{margin:0;font-size:.9rem}
+.tl small{display:block;margin-top:6px;color:var(--dim);font-size:.72rem}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:"0" counter(s);font-family:ui-monospace,monospace;color:var(--acc);font-size:.8rem}
+.fin{text-align:center}.fin h2{margin:14px auto}.fin p{margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.78rem;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
+footer a{text-decoration:none;color:var(--silver);border-bottom:1px solid #2e2e34}
+footer a:hover{color:var(--acc);border-color:var(--acc)}
+.note{font-size:.76rem;color:var(--dim);margin-top:14px}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rise.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+
+body{background:radial-gradient(ellipse 80% 50% at 70% -5%,#1a1a1d 0,transparent 60%),radial-gradient(ellipse 60% 40% at 0% 30%,#141416 0,transparent 55%),var(--bg);background-attachment:fixed}
+h1 em,h2 em{background:linear-gradient(90deg,#2ee57f,#b6ffd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.3;mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 70%)}
+.hero .wrap{position:relative}
+h1,h2,h3,.btn,.brand,.chains button{font-family:'Chakra Petch','Rajdhani','Segoe UI',system-ui,sans-serif}
+.stats b,.tl time,.ca,.tag,footer,.livecount,.sent .metrics span{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+h1{letter-spacing:-.01em;text-shadow:0 0 40px rgba(46,229,127,.08)}
+h1 em,h2 em{filter:drop-shadow(0 0 16px rgba(46,229,127,.25))}
+.btn.p{box-shadow:0 0 22px rgba(255,255,255,.14);animation:glow 3.6s ease-in-out infinite}
+.btn.s{box-shadow:inset 0 0 14px rgba(255,255,255,.05)}
+@keyframes glow{50%{box-shadow:0 0 34px rgba(255,255,255,.3)}}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(20,20,22,.9),rgba(13,13,15,.9));transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:#3a3a42;box-shadow:0 14px 40px -18px rgba(46,229,127,.16)}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:1px;background:linear-gradient(90deg,transparent,#e6e6ea,transparent);opacity:.5;animation:edge 7s linear infinite}
+@keyframes edge{to{left:130%}}
+nav{border-bottom-color:#242428;box-shadow:0 1px 30px -14px rgba(46,229,127,.22)}
+.brand{text-shadow:0 0 14px rgba(46,229,127,.28)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none;mask-image:linear-gradient(#000 30%,transparent);-webkit-mask-image:linear-gradient(#000 30%,transparent)}
+.stats b,.lbl{text-shadow:0 0 14px rgba(46,229,127,.14)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="m" viewBox="0 0 64 64"><path d="M32 56 15 25l11-9 6 6 6-6 11 9z" fill="#2ee57f"/><path d="M20 28l9 4-3 5zM44 28l-9 4 3 5z" fill="#0a0a0b"/><path d="M26 16 13 5M38 16 51 5M32 22v14" stroke="#2ee57f" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="ca mono" id="caBar" hidden><span style="color:var(--ink)">CA :</span><code id="ca-address">—</code><button id="ca-copy">COPY</button></div>
+<nav><div class="wrap">
+<a class="brand" href="#top"><svg><use href="#m"/></svg>QMantis</a>
+<div class="links">
+<a href="#feed">Feed</a><a href="#monitoring">Monitoring</a><a href="#chains">Chains</a><a href="#transition">Threat</a><a href="#reports">Reports</a><a href="#how">How</a><a href="#watch">Watch</a><a href="#attest">Attest</a><a href="#observe">Observe</a>
+<a class="soc tg" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="soc x" href="https://x.com/quantummantis_" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a class="soc gh" href="https://github.com/QMARTINS-LEAN" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+<a class="cta-sm" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" data-alerts>Get alerts</a>
+</div>
+</div></nav>
+<div class="ticker mono"><div class="t" id="tick"></div></div>
+
+<header class="hero" id="top"><canvas id="rain"></canvas><div class="wrap">
+<div>
+<h1>The quantum threat doesn’t respect <em>chain boundaries.</em></h1>
+<p>QMantis scans every listed network block by block, finds the cryptography quantum computing will break, and publishes the findings — with continuous updates on how each chain is preparing.</p>
+<a class="btn p" href="#monitoring">See live monitoring</a><a class="btn s" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" data-alerts>Get Telegram alerts</a><a class="btn launch" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener">Launch bot</a>
+<div class="herochips mono" id="heroChips"></div>
+</div>
+<div class="scope" aria-label="Live render of the QMantis sentinel">
+<svg class="fb" viewBox="0 0 64 64"><use href="#m"/></svg>
+<canvas id="mcv"></canvas>
+<div class="xh" id="xh"></div><div class="yv" id="yv"></div>
+<div class="sweep"></div><div class="vig"></div>
+<div class="hud">
+<span class="hud-tl">SUBJECT · QMANTIS-01</span>
+<span class="hud-tr"><i></i>ACTIVE SCAN</span>
+<span class="hud-bl">EYES · 6 NETWORKS</span>
+<span class="hud-br">SIG · <b id="hud-sig">NOMINAL</b></span>
+</div>
+<div class="tag mono">MOVE CURSOR — IT WILL FOLLOW · CLICK TO STRIKE</div>
+</div>
+</div></header>
+<div class="wrap"><div class="stats">
+<div><b>&lt;500,000</b><span>physical qubits Google Quantum AI estimates could break secp256k1 in minutes, under stated hardware assumptions (Mar 2026)</span></div>
+<div><b>20×</b><span>reduction in estimated resources versus earlier ECDLP-256 estimates, per Google</span></div>
+<div><b>19,397</b><span>physical qubits in IonQ’s trapped-ion model, ≈25.7 days per attempt (Sep 2026)</span></div>
+<div><b>2030 / 2035</b><span>NIST IR 8547: quantum-vulnerable public-key crypto deprecated after 2030, disallowed after 2035</span></div>
+</div></div>
+
+<section id="feed"><div class="wrap">
+<div class="lbl">02 — Live intelligence feed</div>
+<h2>Something moves. <em>You hear about it.</em></h2>
+<p>Detections stream into the console in real time. When one is worth writing up, it becomes a report — and the report is pushed to you on Telegram.</p>
+<div class="term">
+<div class="tb"><span>QMANTIS://CONSOLE</span><span class="st" id="botst" style="margin-left:auto">BOT · LINKING</span><span class="st live" style="margin-left:0">STREAMING</span></div>
+<div class="tg">
+<div><h4>Incoming detections</h4><div class="feed" id="feedList"></div></div>
+<div><h4>Telegram preview</h4>
+<div class="mailcard" style="border:0;background:transparent">
+<div class="mailhead"><span>FROM</span><b>QMantis bot</b></div>
+<div class="mailhead"><span>ALERT</span><b>QMantis · new report published</b></div>
+<div class="mailbody" style="font-size:.8rem">
+<p style="margin:0 0 8px">A new report just landed in the QMantis library:</p>
+<ul>
+<li><b>QM-018</b> — secp256k1 exposure atlas</li>
+<li><b>QM-017</b> — Ethereum Lean checkpoint re-scored</li>
+<li><b>QM-016</b> — BIP-360 / P2MR exposure analysis</li>
+</ul>
+<p style="margin:12px 0 0;color:#6c6c76;font-size:.72rem">Read the full findings at qmantis.io/reports</p>
+</div>
+<div class="mailfoot">DELIVERED IN 41s · <a href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" style="color:var(--acc)">open in Telegram</a></div>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="monitoring"><div class="wrap">
+<div class="lbl">03 — Active monitoring</div>
+<h2>Six networks. Six sentinels. <em>Zero blind spots.</em></h2>
+<p>QMantis does not sample. Every listed chain is watched continuously — blocks, signature schemes, key-exposure events and post-quantum announcements — and rolled into a readiness score you can act on.</p>
+<div class="board-top" style="margin-top:26px">
+<div class="livecount">
+<div>BLOCKS TODAY<b id="cScans">1,284,933</b></div>
+<div>NETWORKS WATCHED<b id="cNets">6</b></div>
+<div>ALERTS DISPATCHED<b id="cAlerts">1,902</b></div>
+<div>UPTIME<b>99.98%</b></div>
+</div>
+<span class="st live">STREAMING</span>
+</div>
+<div class="sent-grid" id="sentGrid"></div>
+</div></section>
+
+<section id="chains"><div class="wrap">
+<div class="lbl">04 — Multi-chain intelligence</div>
+<h2>Every chain, <em>its own face.</em></h2>
+<p>Signature schemes below reflect the documented protocol designs. Migration status is drawn from public announcements and proposals as of December 2026.</p>
+<div class="chains" id="cb" role="tablist"></div>
+<div class="profile">
+<div class="card"><svg class="net" id="net" viewBox="0 0 260 260"></svg></div>
+<div class="card"><dl id="prof"></dl></div>
+</div>
+</div></section>
+
+<section id="monitors"><div class="wrap">
+<div class="lbl">05 — What QMantis monitors</div>
+<h2>Six domains. <em>One intelligence layer.</em></h2>
+<p>Like its namesake: patient, precise, observing. Selecting a domain shows its scope.</p>
+<div class="chains" id="dom"></div>
+<div class="card" id="domBox"></div>
+</div></section>
+
+<section id="transition"><div class="wrap">
+<div class="lbl">06 — The quantum transition</div>
+<h2>Cryptography is entering <em>a new era.</em></h2>
+<p>Blockchains rely on public-key cryptography for wallets, transactions and ownership. A sufficiently powerful, fault-tolerant quantum computer running Shor’s algorithm solves the discrete-logarithm problem behind elliptic-curve signatures — ECDSA, Schnorr and EdDSA. QMantis tracks that timeline chain by chain.</p>
+<div class="grid">
+<div class="card"><span class="lbl">Shor’s algorithm</span><h3>Threatens public-key schemes</h3><p>Quantum speed-up on factoring and discrete logarithms undermines RSA and elliptic-curve cryptography once large error-corrected hardware exists.</p></div>
+<div class="card"><span class="lbl">Hashes</span><h3>Affected far less</h3><p>Grover’s algorithm gives only a quadratic speed-up against hash functions such as SHA-256 and Keccak, which larger output sizes can offset.</p></div>
+<div class="card"><span class="lbl">Exposure matters</span><h3>Public keys are the target</h3><p>Risk depends on architecture: outputs whose public key is already revealed on-chain are more exposed than ones protected behind a hash until spending.</p></div>
+<div class="card"><span class="lbl">Migration</span><h3>Needs lead time</h3><p>NIST has standardised ML-KEM, ML-DSA and SLH-DSA. Moving a decentralised network to new signatures requires design, consensus and user action.</p></div>
+</div>
+<div class="cmp">
+<div class="card"><span class="lbl">Quantum-vulnerable</span><h3>ECDSA · Schnorr · Ed25519</h3><p>Rely on elliptic-curve discrete logarithms. Breakable by Shor on a large fault-tolerant machine.</p></div>
+<div class="card pq"><span class="lbl">Post-quantum</span><h3>ML-DSA · SLH-DSA · ML-KEM</h3><p>Classical algorithms designed to resist known quantum attacks. They run on ordinary hardware; they are not quantum computers.</p></div>
+</div>
+</div></section>
+
+<section id="reports"><div class="wrap">
+<div class="lbl">07 — Published intelligence</div>
+<h2>We scan. We find. <em>We publish.</em></h2>
+<p>Every detection becomes a dated, sourced report. New findings land here first, then on Telegram.</p>
+<div class="repgrid">
+<article class="rep feat">
+<div class="toprow"><span class="st live">MONITORING</span><span class="id">QM-018</span></div>
+<h3>secp256k1 exposure atlas — 1.94M outputs with published public keys</h3>
+<p>A full sweep of the six watched networks found 1,943,882 outputs whose public key is already visible on-chain. We map them by chain, by address age, and by spend pattern — the addresses a quantum adversary would target first.</p>
+<div class="meta"><span>01 DEC 2026 · 14 MIN READ</span><a class="read" href="#reports">READ →</a></div>
+</article>
+<article class="rep">
+<div class="toprow"><span class="st live">ASSESSMENT</span><span class="id">QM-017</span></div>
+<h3>Ethereum’s Lean checkpoint: the 2029 target, re-scored</h3>
+<p>What the roadmap actually commits to, and where the consensus layer still depends on elliptic curves.</p>
+<div class="meta"><span>24 NOV 2026 · 9 MIN</span><a class="read" href="#reports">READ →</a></div>
+</article>
+<article class="rep">
+<div class="toprow"><span class="st live">ANALYSIS</span><span class="id">QM-016</span></div>
+<h3>BIP-360 / P2MR: what an output without a key path buys</h3>
+<p>Pay-to-Merkle-Root removes the key-path spend. We walk through the exposure difference it creates.</p>
+<div class="meta"><span>15 NOV 2026 · 11 MIN</span><a class="read" href="#reports">READ →</a></div>
+</article>
+<article class="rep">
+<div class="toprow"><span class="st live">ASSESSMENT</span><span class="id">QM-015</span></div>
+<h3>Trapped-ion resource estimates vs. deployed hardware</h3>
+<p>19,397 physical qubits, 25.7 days per attempt — scored against what is actually running today.</p>
+<div class="meta"><span>02 NOV 2026 · 8 MIN</span><a class="read" href="#reports">READ →</a></div>
+</article>
+<article class="rep">
+<div class="toprow"><span class="st live">INDEX</span><span class="id">QM-014</span></div>
+<h3>Chain readiness index — November 2026</h3>
+<p>Six networks ranked by migration progress, published proposals and signature-scheme coverage.</p>
+<div class="meta"><span>28 OCT 2026 · 6 MIN</span><a class="read" href="#reports">READ →</a></div>
+</article>
+<article class="rep">
+<div class="toprow"><span class="st live">RESEARCH</span><span class="id">QM-013</span></div>
+<h3>Hash-based fallbacks: what survives Grover</h3>
+<p>Where output size absorbs the quadratic speed-up, and where it does not.</p>
+<div class="meta"><span>19 OCT 2026 · 12 MIN</span><a class="read" href="#reports">READ →</a></div>
+</article>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<div class="lbl">08 — How it works</div>
+<h2>Scan. Find. Publish. <em>Alert.</em></h2>
+<div class="grid steps">
+<div class="card"><h3>Scan</h3><p>Continuous monitoring of every listed chain’s cryptography and key-exposure surface.</p></div>
+<div class="card"><h3>Find</h3><p>Isolate the exposures and migration gaps that matter, and score them against the quantum timeline.</p></div>
+<div class="card"><h3>Publish</h3><p>Turn each finding into a dated, sourced report in the public intelligence library.</p></div>
+<div class="card"><h3>Alert</h3><p>Push the signal to Telegram the moment it lands.</p></div>
+</div></div></section>
+
+<section id="watch"><div class="wrap">
+<div class="lbl">Wallet watch</div>
+<h2>Watch your wallet. <em>Get told on Telegram.</em></h2>
+<p>Connect a wallet (read-only) or paste a public address, then press Start in our Telegram bot. Never enter a seed phrase or private key.</p>
+<a class="btn p" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" data-alerts style="border:0;margin-top:6px">Set up alerts</a>
+</div></section>
+
+<!--LEAN:ATTESTATION-->
+<section id="observe"><div class="wrap">
+<div class="lbl">09 — Observability engine</div>
+<h2>Trace every call. <em>Run it live.</em></h2>
+<p>The same tracer that powers QMantis’s Lean core, running in your browser. It wraps every resolver call in a span, keeps latency histograms, and exports Prometheus metrics. Press run, then switch views.</p>
+<div style="margin:18px 0;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn p" id="qo-run">Run demo query</button>
+<button class="btn" id="qo-reset" style="background:none;color:var(--ink)">Reset metrics</button>
+<button class="btn" id="qo-test" style="background:none;color:var(--ink)">Run self-tests</button>
+</div>
+<div id="qo-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button data-t="table">Table</button><button data-t="tree">Trace tree</button><button data-t="prom">Prometheus</button><button data-t="data">Response</button><button data-t="tests">Self-tests</button>
+</div>
+<pre id="qo-out" class="mono card" style="overflow-x:auto;font-size:.76rem;line-height:1.5;min-height:140px;margin:0;color:var(--silver)">Press “Run demo query”.</pre>
+<style>#qo-tabs button{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:4px;padding:5px 12px;font-size:.75rem}#qo-tabs button.on{border-color:var(--acc);color:var(--acc)}</style>
+</div></section>
+
+<section class="fin"><div class="wrap">
+<div class="lbl">10 — The future</div>
+<h2>The next era of crypto requires a new approach to <em>security.</em></h2>
+<p>QMantis is built for what comes next.</p>
+<a class="btn p" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener" data-alerts>Get the alerts</a><a class="btn s" href="#monitoring">Watch it run</a>
+</div></section>
+
+<footer><div class="wrap">
+<span class="mono">QMantis © 2026</span>
+<a class="mono" href="https://t.me/QMANTISCOREBOT" target="_blank" rel="noopener">Telegram / @QMANTISCOREBOT</a>
+<a id="xLink" class="mono" href="https://x.com/quantummantis_" target="_blank" rel="noopener">X / @quantummantis_</a>
+<a id="ghLink" class="mono" href="https://github.com/QMARTINS-LEAN" target="_blank" rel="noopener">GitHub / QMARTINS-LEAN</a>
+</div></footer>
+
+<style>
+.qmm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.qmm[hidden]{display:none}
+.qmm-bg{position:absolute;inset:0;background:rgba(4,4,6,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.qmm-box{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#151517,#0e0e10);border:1px solid #2e2e34;border-radius:12px;padding:26px 24px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 40px -20px rgba(46,229,127,.3)}
+.qmm-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--dim);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.qmm-x:hover{color:var(--ink)}
+.qmm-box h3{margin:0 0 6px;font-size:1.3rem}
+.qmm-sub{margin:0 0 20px;font-size:.84rem;color:var(--silver);line-height:1.5}
+.qmm-sub b{color:var(--acc);font-weight:500}
+.qs{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.qs>b{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:var(--dim);margin-top:1px}
+.qs>b.ok{border-color:var(--acc);color:var(--acc);background:rgba(46,229,127,.08)}
+.qs>div{flex:1;min-width:0}
+.qs h4{margin:0 0 3px;font-size:.7rem;letter-spacing:.14em;color:var(--ink);font-weight:600;text-transform:uppercase}
+.qs .h{font-size:.78rem;color:var(--dim);line-height:1.45;margin:0 0 8px}
+.qmm input,.qmm textarea{width:100%;box-sizing:border-box;background:#0a0a0c;border:1px solid var(--line);color:var(--ink);padding:11px 13px;border-radius:5px;font:inherit;font-size:.9rem;outline:none}
+.qmm input:focus,.qmm textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,229,127,.1)}
+.qmm i{font-style:normal;font-size:.72rem;display:block;margin-top:6px;min-height:1em;color:var(--dim)}
+.qmm .bt{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;cursor:pointer;border:0;border-radius:5px;padding:12px 16px;font-size:.88rem;font-weight:600;letter-spacing:.02em;font-family:'Chakra Petch',system-ui,sans-serif}
+.qmm .bt.main{background:var(--acc);color:#04130a}
+.qmm .bt.main:hover{filter:brightness(1.08)}
+.qmm .bt.ghost{background:#0a0a0c;color:var(--ink);border:1px solid var(--line)}
+.qmm .bt.ghost:hover{border-color:var(--acc)}
+.qmm .bt.hl{animation:qpulse 1.6s ease-in-out infinite}
+@keyframes qpulse{50%{box-shadow:0 0 0 6px rgba(46,229,127,.18)}}
+.qlock{font-size:.72rem;color:var(--dim);margin:8px 0 0;line-height:1.45}
+.qlock b{color:var(--acc);font-weight:500}
+.qor{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:.68rem;letter-spacing:.14em;color:var(--dim)}
+.qor::before,.qor::after{content:"";flex:1;height:1px;background:var(--line)}
+#qw-picker{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#qw-picker[hidden]{display:none}
+.qwr{display:flex;align-items:center;gap:10px;width:100%;background:#0a0a0c;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:11px 13px;cursor:pointer;text-align:left;font:inherit;font-size:.88rem}
+.qwr:last-child{border-bottom:0}
+.qwr:hover{background:#131316}
+.qwr .n{flex:1;font-weight:500}
+.qwr .c{font-size:.62rem;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.qwr .s{font-size:.7rem;min-width:62px;text-align:right;color:var(--dim)}
+.qwr .s.on{color:var(--acc)}
+.qwr .lg{width:28px;height:28px;border-radius:8px;flex:none;overflow:hidden;background:#17171a;display:grid;place-items:center;border:1px solid var(--line);color:var(--silver)}
+.qwr .lg img{width:100%;height:100%;object-fit:cover;display:block}
+.qwr .lg.fb{font-size:.78rem;font-weight:700}
+.qwr .lg.on{border-color:var(--acc);box-shadow:0 0 8px -2px var(--acc)}
+.qwr .d{width:8px;height:8px;border-radius:50%;background:#3a3a42;flex:none}
+.qwr .d.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+#qw-cmsg{min-height:1.1em;font-size:.76rem;margin-top:8px;color:var(--acc)}
+#qw-cmsg.err{color:#ff8a8a}
+#qw-det{font-size:.72rem;margin-top:8px;overflow-wrap:anywhere}
+#qw-det .g{color:var(--acc)}#qw-det .b{color:#ff6b6b}
+.qmm .msgline{margin-top:4px}
+@media(max-width:560px){.qmm{align-items:flex-end;padding:0}.qmm-box{max-width:none;border-radius:14px 14px 0 0;max-height:94vh;padding:24px 18px 26px}}
+@media(prefers-reduced-motion:reduce){.qmm .bt.hl{animation:none}}
+</style>
+<div class="qmm" id="qm-modal" role="dialog" aria-modal="true" aria-labelledby="qmm-title" hidden>
+<div class="qmm-bg" data-close></div>
+<div class="qmm-box">
+<button class="qmm-x" data-close aria-label="Close">&times;</button>
+<h3 id="qmm-title">Get Telegram alerts</h3>
+<p class="qmm-sub">Four quick steps, about a minute. We only ever see your <b>public wallet address</b>. Never a seed phrase, private key or signature.</p>
+
+<div class="qs"><b id="qw-n1">1</b><div>
+<h4>Your Telegram username</h4>
+<p class="h">Open Telegram, go to Settings, and copy your @username. No username yet? Set one there first, it is free.</p>
+<input id="qw-tg" type="text" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false">
+<i id="qw-tgm"></i>
+</div></div>
+
+<div class="qs"><b id="qw-n2">2</b><div>
+<h4>Add the wallet you want watched</h4>
+<p class="h">Tap Connect wallet and approve in your wallet app, or paste a public address.</p>
+<button type="button" class="bt main" id="qw-connect">Connect wallet</button>
+<p class="qlock"><b>Read-only.</b> Your wallet only shares its public address. No signature, no transaction, no spending permission.</p>
+<div id="qw-picker" hidden></div>
+<div id="qw-cmsg" aria-live="polite"></div>
+<div class="qor">OR PASTE AN ADDRESS</div>
+<textarea id="qw-w" rows="3" placeholder="Solana, Ethereum, Bitcoin, BNB, Avalanche or Polygon address, one per line" spellcheck="false"></textarea>
+<div id="qw-det" class="mono"></div>
+</div></div>
+
+<div class="qs"><b id="qw-n3">3</b><div>
+<h4>Save your watch list</h4>
+<button type="button" class="bt main" id="qw-save">Save my watch list</button>
+<div class="msgline mono" id="qw-msg" aria-live="polite"></div>
+</div></div>
+
+<div class="qs" style="margin-bottom:8px"><b id="qw-n4">4</b><div>
+<h4>Open the bot and press Start</h4>
+<p class="h">Telegram only lets a bot message you after you press <b style="color:var(--ink)">START</b> once. Tap below, then press the Start button at the bottom of the chat.</p>
+<a class="bt ghost" id="qw-bot" target="_blank" rel="noopener">Open @QMANTISCOREBOT in Telegram</a>
+</div></div>
+
+<p class="note mono" style="margin:14px 0 0;text-align:center"><a href="#" id="qw-clear" style="color:var(--dim)">Clear what this device remembers</a></p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ================= QMANTIS — front-facing ASCII sentinel (green) ================= */
+(()=>{
+const box=document.querySelector('.scope'),cv=document.getElementById('mcv');
+if(!box||!cv||!window.THREE)return;
+let gl;try{gl=new THREE.WebGLRenderer({alpha:true,antialias:false,preserveDrawingBuffer:true})}catch(e){return}
+box.classList.add('live');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,CELL=4,ctx=cv.getContext('2d');
+const rnd=(a,b)=>a+Math.random()*(b-a),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,u)=>a+(b-a)*u;
+
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,1,1000);
+cam.position.set(0,16,190);cam.lookAt(0,18,0);
+scene.add(new THREE.HemisphereLight(0xd8fff0,0x10231b,.5));
+const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(60,150,220);scene.add(key);
+const rim=new THREE.DirectionalLight(0x7dffc0,.95);rim.position.set(-170,40,-180);scene.add(rim);
+const fill=new THREE.DirectionalLight(0x9fffd0,.4);fill.position.set(180,-60,120);scene.add(fill);
+const pt=new THREE.PointLight(0x00ff85,.9,420);pt.position.set(0,24,70);scene.add(pt);
+
+const M=new THREE.MeshPhongMaterial({color:0xe2ece6,shininess:80,specular:0x8fae9c,flatShading:true}),
+D=new THREE.MeshPhongMaterial({color:0x263a31,shininess:14,flatShading:true}),
+E=new THREE.MeshPhongMaterial({color:0xa8ffcb,emissive:0x00c060,shininess:100,flatShading:true}),
+O=new THREE.MeshBasicMaterial({color:0xffffff});
+const mk=(g,m=M)=>new THREE.Mesh(g,m),G=(x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);return g};
+const sph=(r,sx,sy,sz,m=M,x=0,y=0,z=0)=>{const o=mk(new THREE.SphereGeometry(r,12,9),m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);return o};
+const limb=(len,r1,r2,m=M)=>{const g=new THREE.CylinderGeometry(r1,r2,len,7);g.translate(0,-len/2,0);return mk(g,m)};
+const cone=(r,l,x,y,z,rx,rz,m=M)=>{const o=mk(new THREE.ConeGeometry(r,l,4),m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);return o};
+
+const root=G(0,-22,0);scene.add(root);
+
+const th=G(0,-8,0);root.add(th);
+{const g=new THREE.CylinderGeometry(4.2,6.5,70,8);g.translate(0,36,0);th.add(mk(g));
+ th.add(sph(9,1,1.5,.95,M,0,6,0));th.add(sph(8,1.15,.8,1,M,0,67,0));
+ [16,28,40,52,62].forEach(y=>{const r=mk(new THREE.TorusGeometry(6.7-y/70*2.3,1.1,5,10));r.rotation.x=Math.PI/2;r.position.y=y;th.add(r)});
+ const n=new THREE.CylinderGeometry(2.4,2.4,10,6);n.translate(0,73,0);th.add(mk(n,D));
+ [-1,1].forEach(s=>{[-1,0,1].forEach((k,i)=>{th.add(cone(1.6,9,s*(7+i*1.6),60-k*4,-2,0,s*1.15))})});
+}
+const ab=G(0,-8,-2);ab.rotation.x=-1.85;root.add(ab);
+for(let i=0;i<9;i++){const u=i/8,r=3+11*Math.sin(Math.PI*(.15+.8*u));ab.add(sph(1,r,5.6,r*.95,M,0,6+i*10,0))}
+[-1,1].forEach(s=>ab.add(cone(1.6,9,s*2.5,96,0,0,-s*.25)));
+const wings=[];
+[-1,1].forEach(s=>{const wp=G(s*7,34,-4);
+ wp.add(sph(1,9,42,1.2,M,s*4,22,0));
+ const v=limb(64,.8,.6);v.position.set(s*-3,42,0);wp.add(v);
+ wp.rotation.set(-.55,0,s*.32);th.add(wp);wings.push({s,wp})});
+const hd=G(0,76,0);th.add(hd);
+const mand=[],pup=[],ant=[],eyes=[],halo=[];
+{const g=new THREE.ConeGeometry(15,20,3);g.rotateZ(Math.PI);g.translate(0,4,0);
+ const h=mk(g);h.scale.z=.55;hd.add(h);
+ hd.add(sph(6,1.9,.95,.7,M,0,9,3.2));
+ [-1,1].forEach(s=>hd.add(sph(4.5,1,1.15,.8,M,s*7.6,-2,3.4)));
+ [[0,15,3.4],[-4.2,12.6,3.2],[4.2,12.6,3.2]].forEach(([x,y,z])=>hd.add(sph(1.05,1,1,1,O,x,y,z)));
+ const hr=mk(new THREE.TorusGeometry(23,.7,6,36),E);hr.position.set(0,7,-6);hd.add(hr);halo.push(hr);
+ [-1,1].forEach(s=>{
+  const eg=G(s*13.5,6,0);hd.add(eg);
+  eg.add(sph(6.6,1,1.5,1,E));
+  eg.add(sph(4.8,1,1.25,.75,M,0,0,2.2));
+  const o=sph(2.1,.8,1.9,.55,D,0,0,5.4);eg.add(o);pup.push({o});
+  eyes.push({g:eg});
+  const m=G(s*2.8,-8,4.5);m.add(cone(2.2,9,0,-4,0,Math.PI,0));hd.add(m);mand.push({s,m});
+  const a1=G(s*5,11,4);a1.rotation.z=s*2.62;a1.add(sph(2,1,1,1,D));a1.add(limb(20,1.6,1.3));
+  const a2=G(0,-20,0);a2.add(limb(18,1.3,1));const a3=G(0,-18,0);a3.add(limb(16,1,.7));a2.add(a3);a1.add(a2);hd.add(a1);
+  ant.push({s,a1,a2,a3})});
+}
+const arms=[];
+[-1,1].forEach(s=>{const P=G(s*9,58,5);P.rotation.set(-.45,0,s*.25);P.add(sph(4.4,1,1,1));P.add(limb(36,4,2.8));
+ [6,12,18,24,30].forEach(y=>P.add(cone(1.2,5,0,-y,2.8,Math.PI/2,0)));
+ const T=G(0,-36,0);T.add(sph(3.2,1,1,1));T.add(limb(36,2.8,1.4));
+ [6,12,18,24,30].forEach(y=>T.add(cone(1.5,6.5,0,-y,2.6,Math.PI/2,0)));T.add(cone(1.4,8,0,-39,.5,Math.PI,0));
+ P.add(T);th.add(P);arms.push({s,P,T})});
+const legs=[];
+[-1,1].forEach(s=>[[2,-.25],[-8,.1],[-18,.5]].forEach(([z,bx],i)=>{
+ const P=G(s*6,-7,z);P.rotation.set(bx,0,s*1.25);P.add(sph(3,1,1,1));P.add(limb(36,2.8,2.2));
+ const L=G(0,-36,0);L.rotation.z=-s*.95;L.add(sph(2.5,1,1,1));L.add(limb(40,2.2,1.4));
+ const Tr=G(0,-40,0);Tr.rotation.z=s*.35;Tr.add(limb(14,1.4,.9));L.add(Tr);P.add(L);root.add(P);
+ legs.push({P,bx,ph:s+i*2})}));
+
+const samp=document.createElement('canvas'),sctx=samp.getContext('2d',{willReadFrequently:true});
+const pal=[...Array(8)].map((_,n)=>{const u=n/7;return`rgb(${Math.round(10+u*70)},${Math.round(70+u*185)},${Math.round(50+u*100)})`});
+const pv=[...Array(8)].map((_,n)=>{const u=n/7;return`rgb(${Math.round(80+u*130)},${Math.round(95+u*140)},${Math.round(90+u*130)})`});
+let W=0,H=0,cols=0,rows=0,dpr=1;
+function size(){W=box.clientWidth;H=box.clientHeight;if(!W||!H)return;dpr=Math.min(2,devicePixelRatio||1);
+ cv.width=W*dpr;cv.height=H*dpr;cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);
+ gl.setSize(cols,rows,false);samp.width=cols;samp.height=rows;cam.aspect=cols/rows;cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{size();if(reduce)draw()}).observe(box);size();
+
+let t=reduce?3:0,last=performance.now(),vis=true,lastMove=-99,ts=-99,nextStrike=6,nextLook=0,nextBlink=2.5,blinkStart=-9,nextFlutter=5,tf=-9,idleYaw=0,idlePitch=0;
+const p={x:0,y:0},ripples=[];
+addEventListener('pointermove',e=>{
+ p.x=e.clientX/innerWidth*2-1;p.y=e.clientY/innerHeight*2-1;lastMove=t;
+ const r=box.getBoundingClientRect();
+ const xh=document.getElementById('xh'),yv=document.getElementById('yv');
+ if(xh&&yv){xh.style.transform=`translateY(${(e.clientY-r.top)}px)`;yv.style.transform=`translateX(${(e.clientX-r.left)}px)`}
+});
+function ripple(cx,cy,k=1){ripples.push({cx,cy,t0:t,k,dur:1.4});if(ripples.length>6)ripples.shift()}
+box.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();ripple((e.clientX-r.left)/r.width*cols,(e.clientY-r.top)/r.height*rows);if(!reduce)ts=t});
+new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(box);
+
+function animate(dt){
+ const en=reduce?1:ss(t/1.4);root.scale.setScalar(Math.max(.001,en));
+ root.rotation.y=.06+Math.sin(t*.33)*.13+p.x*.10;
+ root.rotation.x=.02+Math.sin(t*.5)*.015;
+ root.position.y=-22+Math.sin(t*1.4)*1.2;
+ const u=(t-ts)/1.0,e=u<0||u>1?0:u<.12?ss(u/.12):u<.4?1:1-ss((u-.4)/.6);
+ if(!reduce&&t>nextStrike){ts=t;nextStrike=t+rnd(5,9);ripple(cols*.5,rows*.45,.85)}
+ if(!reduce&&t>nextFlutter){tf=t;nextFlutter=t+rnd(7,13)}
+ const fu=(t-tf)/1.2,fo=fu<0||fu>1?0:Math.sin(fu*Math.PI)*(.5+.08*Math.sin(t*40));
+ wings.forEach(({s,wp})=>{wp.rotation.z=s*(.32+fo*.5);wp.rotation.x=-.55-fo*.2});
+ th.rotation.x=.06+Math.sin(t*.9)*.02+e*.14;
+ ab.rotation.x=-1.85+Math.sin(t*1.1)*.03;
+ if(t>nextLook){idleYaw=rnd(-.45,.45);idlePitch=rnd(-.12,.18);nextLook=t+rnd(1.6,3.6)}
+ const tracking=t-lastMove<5,ty=tracking?p.x*.55:idleYaw,tp=tracking?-p.y*.28:idlePitch,k=Math.min(1,dt*(tracking?6:9));
+ hd.rotation.y+=(ty-hd.rotation.y)*k;hd.rotation.x+=(tp-hd.rotation.x)*k;hd.rotation.z=Math.sin(t*.7)*.06;
+ if(t>nextBlink){blinkStart=t;nextBlink=t+rnd(3.2,7)}
+ const bu=(t-blinkStart)/.19,ba=bu>=0&&bu<1?Math.sin(bu*Math.PI):0;
+ eyes.forEach(({g})=>{g.scale.y=1-.9*ba});
+ const sh=(tracking?p.x:Math.sin(t*.6))*.9,dsh=1+e*.5;
+ pup.forEach(({o})=>{o.position.x=sh*.6;o.scale.set(.8*dsh,1.9*dsh,.55)});
+ mand.forEach(({s,m})=>{m.rotation.z=-s*(.25-e*.55+Math.sin(t*3+s)*.05)});
+ ant.forEach(({s,a1,a2,a3})=>{a1.rotation.x=-.5+Math.sin(t*1.7+s)*.12;a2.rotation.x=Math.sin(t*2.3+s*2)*.25;a3.rotation.x=Math.sin(t*3.1+s)*.3});
+ arms.forEach(({s,P,T})=>{P.rotation.x=lerp(-.45,-.95,e)+Math.sin(t*1.1+s)*.03;T.rotation.x=lerp(2.55,-.6,e)+Math.sin(t*1.3+s)*.05});
+ legs.forEach(({P,bx,ph})=>{P.rotation.x=bx+Math.sin(t*.8+ph)*.05});
+ halo[0].rotation.z=t*.6;
+}
+const motes=[...Array(26)].map(()=>({x:Math.random(),sp:rnd(.05,.14),ph:Math.random(),c:Math.random()<.5?'0':'1'}));
+function draw(){
+ gl.render(scene,cam);sctx.clearRect(0,0,cols,rows);sctx.drawImage(gl.domElement,0,0);
+ const d=sctx.getImageData(0,0,cols,rows).data;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.font=(CELL*1.1)+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ while(ripples.length&&t-ripples[0].t0>ripples[0].dur)ripples.shift();
+ const fl=t*4|0,free=(x,j)=>x>=0&&x<cols&&j>=0&&j<rows&&d[(j*cols+x)*4+3]<90;
+ const put=(x,j,ch,c)=>{x|=0;j|=0;if(free(x,j)){ctx.fillStyle=c;ctx.fillText(ch,x*CELL+CELL/2,j*CELL+CELL/2)}};
+ const gy=rows*.94,rx=cols*.34,ry=rows*.045;
+ for(let a=0;a<6.283;a+=.07){const al=.18+.6*Math.max(0,Math.cos(a-t*1.4));put(cols/2+Math.cos(a)*rx,gy+Math.sin(a)*ry,'.','rgba(0,230,118,'+al.toFixed(2)+')')}
+ const sp=(t*.35)%1;
+ for(let a=0;a<6.283;a+=.1)put(cols/2+Math.cos(a)*rx*(.3+sp*1.3),gy+Math.sin(a)*ry*(.3+sp*1.3),'.','rgba(182,255,214,'+((1-sp)*.7).toFixed(2)+')');
+ for(let j=0;j<rows;j++)for(let x=0;x<cols;x++){
+  const i=(j*cols+x)*4,on=d[i+3]>=90;let amp=0;
+  for(let q=0;q<ripples.length;q++){const r=ripples[q],age=t-r.t0,dx=x-r.cx,dy=j-r.cy,off=Math.abs(Math.sqrt(dx*dx+dy*dy)-age*34);
+   if(off<2){const a=(1-off/2)*r.k*Math.pow(1-age/r.dur,1.2);if(a>amp)amp=a}}
+  const px=x*CELL+CELL/2,py=j*CELL+CELL/2;
+  if(on){const lum=Math.pow((d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255,.8),vio=d[i+2]>d[i+1]+25,b=Math.min(7,lum*8|0);
+   ctx.fillStyle=amp>.25?'#d9fff0':vio?pv[b]:pal[b];
+   ctx.fillText(vio||lum>.82?'@':lum>.5?((x+j+fl*((x*j)&1))&1?'1':'0'):lum>.25?'+':':',px,py)}
+  else if(amp>.2){ctx.fillStyle='rgba(182,255,214,'+Math.min(.8,amp).toFixed(2)+')';ctx.fillText('·',px,py)}
+ }
+ motes.forEach(m=>{const f=(t*m.sp+m.ph)%1;put(cols*(m.x+.03*Math.sin(t+m.ph*6)),rows*(1-f),m.c,'rgba(182,255,214,'+(Math.sin(f*Math.PI)*.8).toFixed(2)+')')});
+}
+function frame(now){requestAnimationFrame(frame);if(reduce||document.hidden||!vis||!cols)return;
+ const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;animate(dt);draw()}
+animate(.016);draw();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ============================ UI ============================ */
+const $=(s)=>document.querySelector(s),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const fmt=n=>n.toLocaleString('en-US');
+
+/* ---------- env config: CA + X ---------- */
+fetch('/api/config').then(r=>r.json()).then(c=>{
+ if(c.ca){$('#caBar').hidden=false;$('#ca-address').textContent=c.ca}
+ if(false&&c.x){
+  const link=$('#xLink');
+  const raw=String(c.x).trim();
+  link.href=/^https?:\/\//i.test(raw)?raw:`https://x.com/${raw.replace(/^@/,'')}`;
+  link.textContent=/^https?:\/\//i.test(raw)?'X':'X / @'+raw.replace(/^@/,'');
+  link.hidden=false;
+ }
+}).catch(()=>{});
+
+/* ---------- data ---------- */
+const CHAINS=[
+ {n:'Bitcoin',t:'BTC',sig:'ECDSA · Schnorr (secp256k1)',pq:34,risk:'ELEVATED',note:'BIP-360 (P2MR) is merged as a proposal; BIP-361 draft outlines a phased sunset of legacy signature spends.'},
+ {n:'Ethereum',t:'ETH',sig:'ECDSA (secp256k1) · BLS12-381',pq:58,risk:'MODERATE',note:'Dedicated post-quantum team since Jan 2026; Lean Ethereum roadmap targets 2029; research hub at pq.ethereum.org.'},
+ {n:'Solana',t:'SOL',sig:'Ed25519 (EdDSA)',pq:41,risk:'ELEVATED',note:'The Solana Foundation has begun post-quantum research and development.'},
+ {n:'BNB Chain',t:'BNB',sig:'ECDSA (secp256k1)',pq:22,risk:'HIGH',note:'ECDSA today. No published migration timeline on record.'},
+ {n:'Avalanche',t:'AVAX',sig:'ECDSA (secp256k1)',pq:26,risk:'HIGH',note:'ECDSA today. No published migration timeline on record.'},
+ {n:'Polygon',t:'POL',sig:'ECDSA (secp256k1)',pq:30,risk:'HIGH',note:'ECDSA today. No published migration timeline on record.'}
+];
+const EXPO={
+ Bitcoin:'Outputs with exposed public keys (reused addresses, P2PK, Taproot key-path) are more exposed than hash-protected outputs before spending.',
+ Ethereum:'Accounts expose their public key after the first transaction. BLS consensus signatures are also elliptic-curve based.',
+ Solana:'Account addresses are public keys, so keys are visible on-chain by design.',
+ 'BNB Chain':'Ethereum-style accounts: public key revealed after the first transaction.',
+ Avalanche:'Elliptic-curve signatures across its chains; risk follows the same discrete-log assumption.',
+ Polygon:'Ethereum-compatible accounts; also inherits risk from its settlement and bridge design.'
+};
+const faceSVG=(i)=>`<svg class="face" viewBox="0 0 64 64" aria-hidden="true">
+ <path class="head" d="M32 5 14 21l4 23 14 12 14-12 4-23z"/>
+ <path class="ant" d="M22 12 9 2M42 12 55 2"/>
+ <g class="eyes" style="animation-delay:-${(i*1.37).toFixed(2)}s">
+  <ellipse class="eye" cx="21" cy="28" rx="8.4" ry="10.4"/>
+  <ellipse class="eye" cx="43" cy="28" rx="8.4" ry="10.4"/>
+  <circle class="pupil" cx="21" cy="28" r="4.2"/>
+  <circle class="pupil" cx="43" cy="28" r="4.2"/>
+ </g>
+ <path class="mand" d="M25 49l-5 9M39 49l5 9"/>
+</svg>`;
+
+/* ---------- ticker ---------- */
+(()=>{const t=$('#tick');if(!t)return;
+ const s=CHAINS.map(c=>`<b>${c.t}</b> SCANNING`).join('<i>·</i>')+
+  '<i>·</i><b>QMANTIS</b> UPTIME 99.98%<i>·</i><b>ALERTS</b> DISPATCH &lt;60s<i>·</i><b>REPORTS</b> 18 PUBLISHED<i>·</i>';
+ t.innerHTML=s+s;})();
+
+/* ---------- hero chips ---------- */
+$('#heroChips').innerHTML=CHAINS.map(c=>`<span><i>●</i>${c.t}</span>`).join('');
+
+/* ---------- sentinel board ---------- */
+const sentGrid=$('#sentGrid'),tiles=[];
+CHAINS.forEach((c,i)=>{
+ const tile=el('div','sent');
+ tile.innerHTML=`<div class="top">${faceSVG(i)}
+   <div><div class="nm">${c.n}</div><div class="tk">${c.t} · ${c.sig.split(' ')[0]}</div></div>
+   <span class="led"></span></div>
+  <div class="metrics">
+   <div><span>BLOCKS SCANNED</span><b data-k="blocks">0</b></div>
+   <div><span>READINESS</span><b data-k="pq">${c.pq}%</b></div>
+  </div>
+  <div class="rb"><i style="width:${c.pq}%"></i></div>
+  <div class="foot"><span class="st live">SCANNING</span><span data-k="last">last scan now</span></div>`;
+ sentGrid.append(tile);
+ tiles.push({c,tile,blocks:Math.floor(40000+Math.random()*860000),last:0});
+});
+let scans=1284933;
+function tickBoard(){
+ tiles.forEach(x=>{
+  x.blocks+=Math.floor(3+Math.random()*8);
+  x.tile.querySelector('[data-k=blocks]').textContent=fmt(x.blocks);
+  x.last=(x.last+1)%7;
+  x.tile.querySelector('[data-k=last]').textContent='last scan '+(x.last?x.last+'s':'now');
+ });
+ scans+=Math.floor(120+Math.random()*140);
+ $('#cScans').textContent=fmt(scans);
+}
+tickBoard();setInterval(tickBoard,1000);
+
+/* ---------- faces follow pointer ---------- */
+addEventListener('pointermove',e=>{
+ const px=(e.clientX/innerWidth-.5)*2,py=(e.clientY/innerHeight-.5)*2;
+ document.querySelectorAll('.face').forEach(f=>{f.style.setProperty('--px',px.toFixed(2));f.style.setProperty('--py',py.toFixed(2))});
+},{passive:true});
+
+/* ---------- CA copy ---------- */
+$('#ca-copy').onclick=async(e)=>{
+ try{await navigator.clipboard.writeText($('#ca-address').textContent);e.target.textContent='COPIED'}
+ catch(_){e.target.textContent='FAILED'}
+ setTimeout(()=>e.target.textContent='COPY',1500);
+};
+
+/* ---------- domains ---------- */
+const DOM={'Quantum computing':'Qubit counts, error-correction milestones and resource estimates for attacks on elliptic curves.','Blockchain cryptography':'Signature schemes, address formats and key-exposure patterns per network.','Post-quantum standards':'NIST FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA) and related guidance.','Network security':'Protocol-level security announcements and relevant client changes.','Cryptographic migration':'Proposals and upgrade paths toward post-quantum signatures.','Emerging vulnerabilities':'New cryptanalysis, implementation flaws and research, labelled by maturity.'};
+const db=$('#dom'),dbox=$('#domBox');
+function showDom(k){
+ [...db.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+ dbox.replaceChildren(el('span','st live','MONITORED 24/7'),el('h3',null,k),el('p',null,DOM[k]));
+}
+Object.keys(DOM).forEach(k=>{const b=el('button',null,k);b.onclick=()=>showDom(k);db.append(b)});
+showDom('Quantum computing');
+
+/* ---------- chain profiles ---------- */
+const cb=$('#cb'),prof=$('#prof'),net=$('#net');
+function showChain(n){
+ [...cb.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
+ const c=CHAINS.find(x=>x.n===n);
+ const rows=[['Network',n],['Signature schemes',c.sig],['Quantum risk considerations',EXPO[n]],['Post-quantum status',c.note]];
+ prof.replaceChildren(...rows.flatMap(([a,b])=>[el('dt',null,a),el('dd',null,b)]));
+ const dtR=el('dt',null,'Readiness'),ddR=el('dd');const rb=el('div','rb');rb.innerHTML=`<i style="width:${c.pq}%"></i>`;
+ ddR.append(rb);ddR.append(el('span','mono',`${c.pq}% post-quantum ready · ${c.risk}`));
+ prof.append(dtR,ddR);
+
+ const pts=CHAINS.map((_,i)=>{const a=i/CHAINS.length*6.283-1.57;return[130+95*Math.cos(a),130+95*Math.sin(a)]});
+ let s='';
+ pts.forEach((p,i)=>{pts.forEach((q,j)=>{if(j>i)s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#232328"/>`});
+  const on=CHAINS[i].n===n;
+  s+=`<line class="spoke${on?' on pulse':''}" x1="130" y1="130" x2="${p[0]}" y2="${p[1]}"/>`});
+ pts.forEach((p,i)=>{const on=CHAINS[i].n===n;
+  s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?9:5}" fill="${on?'#2ee57f':'#101012'}" stroke="#8e8e97"/>
+      <text x="${p[0]}" y="${p[1]+(p[1]<130?-14:22)}" fill="#b3b3ba" font-size="9" text-anchor="middle" font-family="monospace">${CHAINS[i].t}</text>`});
+ net.innerHTML=s+'<circle cx="130" cy="130" r="15" fill="#0a0a0b" stroke="#2ee57f"/><text x="130" y="133" fill="#2ee57f" font-size="8" text-anchor="middle" font-family="monospace">QMANTIS</text>';
+}
+CHAINS.forEach(c=>{const b=el('button',null,c.n);b.setAttribute('role','tab');b.onclick=()=>showChain(c.n);cb.append(b)});
+showChain('Bitcoin');
+
+/* ---------- live feed ---------- */
+const FEED=[
+ ['Bitcoin','BIP-360 review comments up 14% — P2MR output discussion advancing','notice'],
+ ['Ethereum','pq.ethereum.org migration note published','info'],
+ ['Solana','Signature-research RFC opened in the foundation repo','info'],
+ ['Bitcoin','Reused-address cluster flagged: 1,204 outputs with exposed keys','alert'],
+ ['Ethereum','Lean Ethereum roadmap checkpoint reached','info'],
+ ['BNB Chain','No published PQ timeline — readiness held at 22%','notice'],
+ ['Avalanche','Client release notes touch signature verification path','info'],
+ ['Polygon','Bridge settlement exposure review scheduled','notice'],
+ ['Bitcoin','New preprint: 1,100 logical qubits for secp256k1','alert'],
+ ['Ethereum','BLS consensus keys flagged for migration scoping','info'],
+ ['Solana','Ed25519 exposure model re-scored','notice'],
+ ['BNB Chain','Validator set rotated; no crypto change','info'],
+ ['Avalanche','Readiness score recalculated','info'],
+ ['Polygon','Settlement-layer dependency mapped','info'],
+ ['Bitcoin','Taproot key-path spend volume up 3.1%','notice'],
+ ['Ethereum','PQ working group published meeting notes','info']
+];
+const feed=$('#feedList');let fi=0;
+const ts=()=>new Date().toTimeString().slice(0,8);
+function pushFeed(){
+ const [ch,msg,lv]=FEED[fi++%FEED.length];
+ const row=el('div','row lv-'+lv);
+ row.innerHTML=`<span class="ts">${ts()}</span><span class="ch">${ch.slice(0,3).toUpperCase()}</span><span class="msg">${msg}</span>`;
+ feed.prepend(row);
+ while(feed.children.length>9)feed.lastChild.remove();
+}
+for(let i=0;i<6;i++)pushFeed();
+setInterval(pushFeed,3400);
+
+/* ---------- bot link: light, randomised, read-only calls to the Render bot ---------- */
+const BOT_API='';
+const BOT_PATHS=['/api/ping','/api/status','/api/commands'];
+let botFails=0,botLast='';
+const botSt=$('#botst');
+const upTxt=s=>{s=Math.max(0,s|0);const d=s/86400|0,h=(s%86400)/3600|0,m=(s%3600)/60|0;return(d?d+'d ':'')+(h||d?h+'h ':'')+m+'m'};
+function botRow(msg){
+ const row=el('div','row lv-bot');
+ row.innerHTML=`<span class="ts">${ts()}</span><span class="ch">BOT</span><span class="msg"></span>`;
+ row.lastChild.textContent=msg;
+ feed.prepend(row);
+ while(feed.children.length>9)feed.lastChild.remove();
+}
+function botSum(path,j){
+ if(path==='/api/status'&&j){
+  const p=[];
+  if(typeof j.subscribers==='number')p.push(j.subscribers+' subscribers connected');
+  if(typeof j.commands==='number')p.push(j.commands+' commands live');
+  if(typeof j.uptime_s==='number')p.push('uptime '+upTxt(j.uptime_s));
+  return p.join(' · ')||'status ok';
+ }
+ if(path==='/api/commands'&&j&&Array.isArray(j.commands)&&j.commands.length){
+  const c=j.commands[Math.random()*j.commands.length|0];
+  return j.commands.length+' commands published · /'+c.command;
+ }
+ return 'heartbeat acknowledged';
+}
+function botState(ok,ms){
+ if(!botSt)return;
+ botSt.classList.toggle('live',ok);
+ botSt.textContent=ok?'BOT ONLINE · '+ms+'ms':(botFails<3?'BOT · WAKING':'BOT · OFFLINE');
+}
+function botNext(){
+ /* 18-45s apart; backs off (up to 5 min) while the bot is unreachable */
+ const d=botFails?Math.min(300000,15000*2**Math.min(botFails,5)):18000+Math.random()*27000;
+ setTimeout(botCall,d);
+}
+async function botCall(){
+ if(document.hidden){setTimeout(botCall,20000);return}
+ let path;do{path=BOT_PATHS[Math.random()*BOT_PATHS.length|0]}while(path===botLast);botLast=path;
+ const t0=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),botFails?9000:20000);
+ try{
+  const r=await fetch(BOT_API+path,{cache:'no-store',signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw new Error(String(r.status));
+  const j=await r.json(),ms=Math.round(performance.now()-t0);
+  botFails=0;botState(true,ms);
+  botRow('GET '+path+' 200 · '+ms+'ms — '+botSum(path,j));
+ }catch(_){botFails++;botState(false)}
+ finally{clearTimeout(to)}
+ botNext();
+}
+setTimeout(botCall,1200);
+
+/* ---------- reveal + scramble ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rise').forEach(n=>io.observe(n));
+const RD=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(()=>{const c=$('#rain'),x=c.getContext('2d'),H='0123456789abcdef';let w,h,cols,y=[];
+function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;cols=Math.ceil(w/18);y=[...Array(cols)].map(()=>Math.random()*h/16)}
+rs();addEventListener('resize',rs);
+(function f(){requestAnimationFrame(f);if(RD||document.hidden)return;
+ x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,0,w,h);
+ x.globalCompositeOperation='source-over';x.font='13px monospace';
+ for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.05?'#2ee57f':'#4a4a52';
+  x.fillText(H[Math.random()*16|0],i*18,y[i]*16);
+  if(y[i]*16>h&&Math.random()>.975)y[i]=0;y[i]+=.5}})()})();
+const GL='0123456789abcdef#$%&@';
+function scr(n){if(RD||n.dataset.d)return;n.dataset.d=1;const t=n.textContent;let f=0;
+ const iv=setInterval(()=>{n.textContent=[...t].map((c,i)=>c===' '||i<f?c:GL[Math.random()*GL.length|0]).join('');
+  f+=Math.max(.6,t.length/20);if(f>=t.length){n.textContent=t;clearInterval(iv)}},38)}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr(e.target);so.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.lbl,h1 em,h2 em,.stats b,.tl time').forEach(n=>so.observe(n));
+</script>
+<script>
+(function(){
+var NS=function(){return Math.round(performance.now()*1e6)};
+var BOUNDS=[1e6,5e6,1e7,5e7,1e8,5e8,1e9],LABELS=["0.001","0.005","0.01","0.05","0.1","0.5","1"];
+var pz=function(n,w){return String(n).padStart(w,"0")};
+var fmtMs=function(ns){var us=Math.floor(ns/1000);return Math.floor(us/1000)+"."+pz(us%1000,3)+"ms"};
+var fmtSec=function(ns){return Math.floor(ns/1e9)+"."+pz(ns%1e9,9)};
+var pr=function(s,w){return s.padEnd(w)},pl=function(s,w){return String(s).padStart(w)};
+function percentile(a,p){if(!a.length)return 0;var r=Math.floor((a.length*p+99)/100);return a[r-1]||0}
+function newStats(){return{calls:0,errors:0,totalNs:0,maxNs:0,buckets:BOUNDS.map(function(){return 0})}}
+function rec(st,d,f){st.calls++;if(f)st.errors++;st.totalNs+=d;st.maxNs=Math.max(st.maxNs,d);st.buckets=st.buckets.map(function(c,i){return d<=BOUNDS[i]?c+1:c});return st}
+function Collector(max){this.nextId=1;this.spans=[];this.stats=new Map();this.max=max||10000}
+Collector.prototype.record=function(sp){if(this.spans.length>=this.max)this.spans.shift();this.spans.push(sp);var st=this.stats.get(sp.name)||newStats();this.stats.set(sp.name,rec(st,sp.endNs-sp.startNs,!!sp.error))};
+Collector.prototype.named=function(n){return this.spans.filter(function(s){return s.name===n})};
+Collector.prototype.report=function(){var self=this;var h=pr("resolver",24)+pl("calls",7)+pl("errs",6)+pl("avg",12)+pl("p95",12)+pl("max",12);var L=[h,"-".repeat(h.length)];
+Array.from(this.stats.entries()).sort(function(a,b){return b[1].totalNs-a[1].totalNs}).forEach(function(e){var st=e[1];var d=self.named(e[0]).map(function(s){return s.endNs-s.startNs}).sort(function(a,b){return a-b});var avg=st.calls?Math.floor(st.totalNs/st.calls):0;L.push(pr(e[0],24)+pl(st.calls,7)+pl(st.errors,6)+pl(fmtMs(avg),12)+pl(fmtMs(percentile(d,95)),12)+pl(fmtMs(st.maxNs),12))});return L.join("\n")};
+function tree(spans,parent,depth){var out=[];spans.filter(function(s){return s.parentId===parent}).sort(function(a,b){return a.startNs-b.startNs}).forEach(function(s){out.push(" ".repeat(depth*2)+s.name+"  "+fmtMs(s.endNs-s.startNs)+(s.error?"  [error: "+s.error+"]":""));out=out.concat(tree(spans,s.spanId,depth+1))});return out}
+Collector.prototype.traceTree=function(id){return tree(this.spans.filter(function(s){return s.traceId===id}),null,0).join("\n")};
+Collector.prototype.prom=function(){var o=["# HELP qmantis_resolver_duration_seconds Resolver latency in seconds","# TYPE qmantis_resolver_duration_seconds histogram"];
+this.stats.forEach(function(st,n){var l='resolver="'+n+'"';LABELS.forEach(function(b,i){o.push("qmantis_resolver_duration_seconds_bucket{"+l+',le="'+b+'"} '+st.buckets[i])});o.push("qmantis_resolver_duration_seconds_bucket{"+l+',le="+Inf"} '+st.calls,"qmantis_resolver_duration_seconds_sum{"+l+"} "+fmtSec(st.totalNs),"qmantis_resolver_duration_seconds_count{"+l+"} "+st.calls)});
+o.push("# TYPE qmantis_resolver_errors_total counter");this.stats.forEach(function(st,n){o.push('qmantis_resolver_errors_total{resolver="'+n+'"} '+st.errors)});return o.join("\n")+"\n"};
+async function traced(c,traceId,parent,name,act){var sid=c.nextId++,start=NS(),err=null,val,bad=false;try{val=await act(sid)}catch(e){bad=true;err=String(e&&e.message||e)}
+c.record({traceId:traceId,spanId:sid,parentId:parent,name:name,startNs:start,endNs:NS(),error:err});if(bad)throw new Error(err);return[val,sid]}
+async function execField(ctx,ps,tn,parent,sel){var key=tn+"."+sel.name,v,sid=ps;
+try{var r=ctx.schema[key];if(r){var o=await traced(ctx.c,ctx.traceId,ps,key,function(){return r(parent,sel.args)});v=o[0];sid=o[1]}else v=(parent&&parent[sel.name]!==undefined)?parent[sel.name]:null}
+catch(e){ctx.errors.push(key+": "+e.message);return[sel.name,null]}
+return[sel.name,sel.subs.length?await complete(ctx,sid,v,sel.subs):v]}
+async function complete(ctx,sid,v,subs){if(v===null||v===undefined)return null;if(Array.isArray(v)){var a=[];for(var i=0;i<v.length;i++)a.push(await complete(ctx,sid,v[i],subs));return a}
+if(typeof v==="object"){var o={},tn=v.__typename||"Object";for(var j=0;j<subs.length;j++){var p=await execField(ctx,sid,tn,v,subs[j]);o[p[0]]=p[1]}return o}return v}
+async function runQuery(c,schema,op,root){var ctx={c:c,schema:schema,errors:[],traceId:c.nextId++};var o=await traced(c,ctx.traceId,null,"operation:"+op,async function(rs){var d={};for(var i=0;i<root.length;i++){var p=await execField(ctx,rs,"Query",null,root[i]);d[p[0]]=p[1]}return d});return{traceId:ctx.traceId,data:o[0],errors:ctx.errors}}
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var mk=function(id,n){return{__typename:"User",id:id,name:n}};
+var schema={"Query.users":async function(){await sleep(5);return[mk(1,"Ada"),mk(2,"Linus"),mk(3,"Grace")]},"User.posts":async function(){await sleep(12);return["Hello","World"]},"User.email":async function(p){if(p.id===2)throw new Error("email service timeout");return"user@example.com"}};
+var leaf=function(n){return{name:n,args:[],subs:[]}};
+var query=[{name:"users",args:[],subs:["id","name","posts","email"].map(leaf)}];
+var c=new Collector(),last=null,tab="table",tests="Press “Run self-tests”.";
+var out=document.getElementById("qo-out"),tabs=document.getElementById("qo-tabs");
+function draw(){Array.prototype.forEach.call(tabs.children,function(b){b.className=b.dataset.t===tab?"on":""});var t;
+if(tab==="tests")t=tests;else if(!last)t="Press “Run demo query”.";else if(tab==="table")t=c.report();else if(tab==="tree")t=c.traceTree(last.traceId);else if(tab==="prom")t=c.prom();else t=JSON.stringify(last.data,null,2)+(last.errors.length?"\n\nerrors:\n  "+last.errors.join("\n  "):"");out.textContent=t}
+tabs.onclick=function(e){if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
+document.getElementById("qo-run").onclick=async function(){last=await runQuery(c,schema,"Demo",query);if(tab==="tests")tab="table";draw()};
+document.getElementById("qo-reset").onclick=function(){c=new Collector();last=null;draw()};
+document.getElementById("qo-test").onclick=async function(){var f=0,L=["== self-tests =="];var ck=function(n,ok){if(!ok)f++;L.push((ok?"PASS  ":"FAIL  ")+n)};
+ck("bucket bounds and labels line up",BOUNDS.length===LABELS.length);
+var s=rec(newStats(),3e6,false);ck("3ms lands in every bucket from 5ms up",s.buckets.join()==="0,1,1,1,1,1,1");
+s=rec(s,2e6,true);ck("calls/errors/total/max accumulate",s.calls===2&&s.errors===1&&s.totalNs===5e6&&s.maxNs===3e6);
+var n=[1,2,3,4,5,6,7,8,9,10];ck("percentile p95 of 1..10 is 10",percentile(n,95)===10);ck("percentile p50 of 1..10 is 5",percentile(n,50)===5);ck("percentile of empty list is 0",percentile([],95)===0);
+var sm=new Collector(2);[1,2,3].forEach(function(i){sm.record({traceId:1,spanId:i,parentId:null,name:"A",startNs:0,endNs:1000,error:null})});
+ck("ring buffer keeps only newest spans",sm.spans.length===2&&sm.spans.map(function(x){return x.spanId}).join()==="2,3");ck("stats survive ring-buffer eviction",sm.stats.get("A").calls===3);
+var tc=new Collector(),r=await runQuery(tc,schema,"Test",query);
+ck("one error reported for failing resolver",r.errors.length===1);ck("error message names the resolver",r.errors.every(function(e){return e.indexOf("User.email")>-1}));
+ck("User.posts called once per user",tc.stats.get("User.posts").calls===3);ck("User.email error counted once",tc.stats.get("User.email").errors===1);
+ck("8 spans: 1 operation + 1 users + 3 posts + 3 email",tc.spans.length===8);ck("operation span is the only root",tc.spans.filter(function(x){return x.parentId===null}).length===1);
+ck("trivial fields (id, name) are not traced",!tc.stats.has("User.id"));ck("response data renders null for the failed email",JSON.stringify(r.data).indexOf("null")>-1);
+var pm=tc.prom();ck("prometheus output has +Inf bucket and error counter",pm.indexOf('le="+Inf"')>-1&&pm.indexOf("qmantis_resolver_errors_total")>-1);ck("trace tree includes error marker",tc.traceTree(r.traceId).indexOf("[error:")>-1);
+L.push("",f===0?"All tests passed.":f+" test(s) failed.");tests=L.join("\n");tab="tests";draw()};
+})();
+</script>
+<script>
+(function(){
+var BOT="QMANTISCOREBOT"; /* set to your bot's username, without the @ */
+var B58="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+var LBL={solana:"Solana",evm:"EVM (ETH · BNB · AVAX · POL)",bitcoin:"Bitcoin"};
+function b58len(s){var n=0n,i,k;for(i=0;i<s.length;i++){k=B58.indexOf(s[i]);if(k<0)return -1;n=n*58n+BigInt(k)}var z=s.length-s.replace(/^1+/,"").length,b=0;while(n>0n){b++;n>>=8n}return z+b}
+function detect(a){if(/^0x[0-9a-fA-F]{40}$/.test(a))return"evm";if(/^bc1[ac-hj-np-z02-9]{11,71}$/.test(a)||/^BC1[AC-HJ-NP-Z02-9]{11,71}$/.test(a))return"bitcoin";if(a.length>=25&&a.length<=44){var n=b58len(a);if(n===32)return"solana";if(n===25&&"13".indexOf(a[0])>-1)return"bitcoin"}return null}
+function user(v){var u=v.trim().replace(/^@/,"").toLowerCase();return/^[a-z][a-z0-9_]{4,31}$/.test(u)?u:null}
+function $(id){return document.getElementById(id)}
+function ld(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function short(a){return a.length>18?a.slice(0,6)+"…"+a.slice(-5):a}
+var M=$("qm-modal"),tg=$("qw-tg"),w=$("qw-w"),msg=$("qw-msg"),cmsg=$("qw-cmsg"),picker=$("qw-picker"),botBtn=$("qw-bot"),lastFocus=null;
+botBtn.href="https://t.me/"+BOT;
+tg.value=ld("qm.tg");w.value=ld("qm.wallets");
+
+/* ---------- popup open / close ---------- */
+function openM(e){if(e)e.preventDefault();lastFocus=document.activeElement;M.hidden=false;document.body.style.overflow="hidden";picker.hidden=true;cmsg.textContent="";requestEIP();draw();setTimeout(function(){(tg.value?$("qw-connect"):tg).focus()},60)}
+function closeM(){M.hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll("[data-alerts]"),function(a){a.addEventListener("click",openM)});
+M.addEventListener("click",function(e){if(e.target&&e.target.hasAttribute&&e.target.hasAttribute("data-close"))closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!M.hidden)closeM()});
+
+/* ---------- form state ---------- */
+function addrs(){var seen={},out=[];w.value.split(/[\s,;]+/).forEach(function(a){if(a&&!seen[a]){seen[a]=1;out.push(a)}});return out}
+function draw(){var u=user(tg.value),list=addrs(),ok=0;
+$("qw-tgm").textContent=!tg.value.trim()?"":u?"Looks good: @"+u:"Use your @username: 5–32 letters, digits or underscores.";
+$("qw-n1").className=u?"ok":"";
+$("qw-det").innerHTML=list.map(function(a){var c=detect(a);if(c)ok++;return(c?'<div class="g">✓ ':'<div class="b">✗ ')+short(a)+" — "+(c?LBL[c]:"not recognised")+"</div>"}).join("");
+$("qw-n2").className=list.length&&ok===list.length?"ok":""}
+tg.oninput=function(){sv("qm.tg",tg.value);draw()};
+w.oninput=function(){sv("qm.wallets",w.value);draw()};
+$("qw-clear").onclick=function(e){e.preventDefault();sv("qm.tg","");sv("qm.wallets","");tg.value="";w.value="";msg.textContent="Cleared on this device.";cmsg.textContent="";$("qw-n3").className="";$("qw-n4").className="";botBtn.classList.remove("hl");draw()};
+function addAddr(a){if(!a)return false;a=String(a).trim();if(addrs().indexOf(a)<0)w.value=(w.value.trim()?w.value.trim()+"\n":"")+a;sv("qm.wallets",w.value);draw();return true}
+
+/* ---------- read-only wallet connect (public address only, never signs) ---------- */
+var eip={};
+window.addEventListener("eip6963:announceProvider",function(e){var d=e.detail;if(d&&d.info&&d.provider)eip[d.info.rdns]=d});
+function requestEIP(){try{window.dispatchEvent(new Event("eip6963:requestProvider"))}catch(e){}}
+requestEIP();
+function evmFind(rdns,flag){return function(){var d=eip[rdns];if(d)return d.provider;var e=window.ethereum;if(e&&flag&&e[flag]){if(e.providers&&e.providers.length){for(var i=0;i<e.providers.length;i++)if(e.providers[i][flag])return e.providers[i]}return e}return null}}
+function evmConnect(p){return p.request({method:"eth_requestAccounts"}).then(function(a){return a&&a[0]})}
+function solConnect(p){return p.connect().then(function(r){var k=(r&&r.publicKey)||p.publicKey;return k&&k.toString()})}
+var U=encodeURIComponent(location.href.split("#")[0]),H=location.host+location.pathname;
+var WALLETS=[
+{n:"Phantom",c:"SOL",find:function(){var p=window.phantom&&window.phantom.solana;return p&&p.isPhantom?p:null},connect:solConnect,install:"https://phantom.app/download",mobile:"https://phantom.app/ul/browse/"+U+"?ref="+U},
+{n:"Solflare",c:"SOL",find:function(){return window.solflare&&window.solflare.isSolflare?window.solflare:null},connect:solConnect,install:"https://solflare.com/download",mobile:"https://solflare.com/ul/v1/browse/"+U+"?ref="+U},
+{n:"Backpack",c:"SOL",find:function(){return window.backpack&&window.backpack.isBackpack?window.backpack:null},connect:solConnect,install:"https://backpack.app/download"},
+{n:"MetaMask",c:"EVM",find:evmFind("io.metamask","isMetaMask"),connect:evmConnect,install:"https://metamask.io/download/",mobile:"https://metamask.app.link/dapp/"+H},
+{n:"Coinbase Wallet",c:"EVM",find:evmFind("com.coinbase.wallet","isCoinbaseWallet"),connect:evmConnect,install:"https://www.coinbase.com/wallet/downloads",mobile:"https://go.cb-w.com/dapp?cb_url="+U},
+{n:"Trust Wallet",c:"EVM",find:evmFind("com.trustwallet.app","isTrust"),connect:evmConnect,install:"https://trustwallet.com/download",mobile:"https://link.trustwallet.com/open_url?coin_id=60&url="+U},
+{n:"Rabby",c:"EVM",find:evmFind("io.rabby","isRabby"),connect:evmConnect,install:"https://rabby.io"},
+{n:"OKX Wallet",c:"EVM",find:evmFind("com.okex.wallet",null),connect:evmConnect,install:"https://www.okx.com/web3",mobile:"https://www.okx.com/download?deeplink="+encodeURIComponent("okx://wallet/dapp/url?dappUrl="+location.href.split("#")[0])},
+{n:"UniSat",c:"BTC",find:function(){return window.unisat||null},connect:function(p){return p.requestAccounts().then(function(a){return a&&a[0]})},install:"https://unisat.io/download"},
+{n:"Leather",c:"BTC",find:function(){return window.LeatherProvider||null},connect:function(p){return p.request("getAddresses").then(function(r){var l=(r&&r.result&&r.result.addresses)||[],b=l.filter(function(x){return x.symbol==="BTC"});var a=b.filter(function(x){return x.type==="p2wpkh"})[0]||b[0];return a&&a.address})},install:"https://leather.io/install-extension"}
+];
+var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function known(rdns){return["io.metamask","com.coinbase.wallet","com.trustwallet.app","io.rabby","com.okex.wallet"].indexOf(rdns)>-1}
+var DOM={"Phantom":"phantom.app","Solflare":"solflare.com","Backpack":"backpack.app","MetaMask":"metamask.io","Coinbase Wallet":"coinbase.com","Trust Wallet":"trustwallet.com","Rabby":"rabby.io","OKX Wallet":"okx.com","UniSat":"unisat.io","Leather":"leather.io"};
+var RDNS={"MetaMask":"io.metamask","Coinbase Wallet":"com.coinbase.wallet","Trust Wallet":"com.trustwallet.app","Rabby":"io.rabby","OKX Wallet":"com.okex.wallet"};
+function okIcon(u){return typeof u==="string"&&(/^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/i.test(u)||/^https:\/\//i.test(u))}
+function logoSrcs(r){var s=[],d=r.domain;if(okIcon(r.icon))s.push(r.icon);
+if(d){s.push("https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url="+encodeURIComponent("https://"+d));
+s.push("https://www.google.com/s2/favicons?sz=128&domain="+encodeURIComponent(d));
+s.push("https://icons.duckduckgo.com/ip3/"+d+".ico");s.push("https://"+d+"/apple-touch-icon.png");s.push("https://"+d+"/favicon.ico")}return s}
+var LOGO_OK={};
+function mkLogo(r){var s=document.createElement("span");s.className="lg"+(r.prov?" on":"");
+function letters(){s.innerHTML="";s.classList.add("fb");var h=0,n=r.n||"?";for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;s.style.background="hsl("+h+",38%,24%)";s.textContent=n.charAt(0).toUpperCase()}
+var srcs=logoSrcs(r),i=0,img=document.createElement("img");
+if(r.domain&&LOGO_OK[r.domain])srcs=[LOGO_OK[r.domain]];
+img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";img.draggable=false;
+function next(){if(i>=srcs.length){letters();return}img.src=srcs[i++]}
+img.onload=function(){var last=i>=srcs.length,min=(i===1&&okIcon(r.icon))?1:32;
+if(img.naturalWidth>=min||(last&&img.naturalWidth>=16)){if(r.domain)LOGO_OK[r.domain]=img.src}else next()};
+img.onerror=next;s.appendChild(img);next();return s}
+var OTHER_ICON='<span class="lg fb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="13.5" r="1"/></svg></span>';
+function renderPicker(){requestEIP();
+var rows=WALLETS.map(function(x){var e=RDNS[x.n]&&eip[RDNS[x.n]];return{n:x.n,c:x.c,prov:x.find(),x:x,domain:DOM[x.n],icon:e&&e.info&&e.info.icon}});
+Object.keys(eip).forEach(function(r){if(!known(r)){var d=eip[r];rows.push({n:d.info.name||"Browser wallet",c:"EVM",prov:d.provider,x:{connect:evmConnect},icon:d.info.icon})}});
+rows.sort(function(a,b){return(b.prov?1:0)-(a.prov?1:0)});
+picker.innerHTML="";
+rows.forEach(function(r){var b=document.createElement("button");b.type="button";b.className="qwr";
+b.innerHTML='<span class="n"></span><span class="c">'+r.c+'</span><span class="s'+(r.prov?" on":"")+'">'+(r.prov?"Detected":(isMobile&&r.x.mobile?"Open app":"Install"))+"</span>";
+b.querySelector(".n").textContent=r.n;b.insertBefore(mkLogo(r),b.firstChild);
+b.onclick=function(){pick(r)};picker.appendChild(b)});
+var o=document.createElement("button");o.type="button";o.className="qwr";o.innerHTML=OTHER_ICON+'<span class="n">Other wallet</span><span class="s">Paste below</span>';o.onclick=function(){picker.hidden=true;cmsg.className="";cmsg.textContent="Paste your public address in the box below.";w.focus()};picker.appendChild(o)}
+function pick(r){cmsg.className="";
+if(!r.prov){if(isMobile&&r.x.mobile){cmsg.textContent="Opening "+r.n+". Come back to this page inside its browser and tap Connect wallet again.";location.href=r.x.mobile}
+else if(r.x.install){cmsg.textContent=r.n+" is not installed in this browser. Install it, refresh, then try again.";window.open(r.x.install,"_blank","noopener")}
+return}
+cmsg.textContent="Approve the request in "+r.n+"…";
+Promise.resolve().then(function(){return r.x.connect(r.prov)}).then(function(a){
+if(!a||!detect(a)){cmsg.className="err";cmsg.textContent="Could not read an address from "+r.n+". Paste it below instead.";return}
+addAddr(a);picker.hidden=true;cmsg.className="";cmsg.textContent="✓ Connected "+r.n+": "+short(a)+". Add another wallet or continue to step 3."})
+.catch(function(e){cmsg.className="err";var t=((e&&e.message)||"")+"";cmsg.textContent=(e&&e.code===4001)||/reject|denied|cancel|close/i.test(t)?"Cancelled. Tap the wallet to try again.":"Could not connect. Unlock "+r.n+" and try again, or paste the address below."})}
+$("qw-connect").onclick=function(){if(picker.hidden){renderPicker();picker.hidden=false;cmsg.className="";cmsg.textContent="Choose your wallet. Detected ones are listed first."}else{picker.hidden=true;cmsg.textContent=""}};
+
+/* ---------- save ---------- */
+$("qw-save").onclick=async function(){var u=user(tg.value),list=addrs();
+if(!u){msg.textContent="Step 1: enter your Telegram @username.";tg.focus();return}
+if(!list.length){msg.textContent="Step 2: connect a wallet or paste an address.";return}
+if(list.some(function(a){return!detect(a)})){msg.textContent="Fix the addresses marked ✗ first.";return}
+msg.textContent="Saving…";
+try{var r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({telegram:u,wallets:list})});var j=await r.json();
+if(j.ok){$("qw-n3").className="ok";
+if(j.connected){$("qw-n4").className="ok";msg.textContent="Saved. You are all set, your welcome message is on its way in Telegram."}
+else{msg.textContent="Saved. Last step: open the bot below and press START.";botBtn.classList.add("hl");try{botBtn.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}}}
+else msg.textContent=j.error||"Could not save."}
+catch(e){msg.textContent="Could not reach the server. Your entries are still saved on this device."}};
+draw()})();
+</script>
+</body>
+</html>

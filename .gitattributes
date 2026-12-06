@@ -1,0 +1,4 @@
+# Keep the GitHub language bar honest: the page is a template, the code is Lean.
+template/** linguist-vendored
+schema.sql linguist-documentation
+* text=auto eol=lf

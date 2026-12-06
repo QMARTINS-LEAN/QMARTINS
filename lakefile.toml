@@ -1,0 +1,20 @@
+name = "qmantis"
+defaultTargets = ["qmantis", "site", "qmbot"]
+
+[[lean_lib]]
+name = "QMantis"
+
+# Demo and self-tests: exit code 0 only when every test passes.
+[[lean_exe]]
+name = "qmantis"
+root = "Main"
+
+# Static site generator: writes public/index.html and public/attestation.json.
+[[lean_exe]]
+name = "site"
+root = "Site"
+
+# The runtime: web listener, JSON API and Telegram bot in one binary.
+[[lean_exe]]
+name = "qmbot"
+root = "Server"
